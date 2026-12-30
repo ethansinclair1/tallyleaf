@@ -1,0 +1,23 @@
+import assert from 'node:assert/strict'
+import {estimate,validDate,totals,months} from './tax.mjs'
+assert.equal(estimate(1257000,0).total,0)
+assert.equal(estimate(5027000,0).tax,754000)
+assert.equal(estimate(5027000,0).ni,226200)
+assert.equal(estimate(6027000,0).ni,246200)
+assert.equal(estimate(11000000,0).personal,757000)
+assert.equal(estimate(12514000,0).personal,0)
+assert.equal(estimate(13514000,0).additional,450000)
+assert.equal(estimate(200000,300000).total,0)
+assert.equal(estimate(200000,300000).net,-100000)
+assert.equal(estimate(200000,1000,true).profit,100000)
+assert.equal(estimate(3000000,0,false,100000).january,579770)
+assert.equal(estimate(1300000,0).advance,0)
+assert.equal(validDate('2026-04-05',2026),false)
+assert.equal(validDate('2026-04-06',2026),true)
+assert.equal(validDate('2027-04-05',2026),true)
+assert.equal(validDate('2027-02-30',2026),false)
+const rows=[{kind:'expense',date:'2026-05-05',amount:101,percent:50},{kind:'income',date:'2026-05-06',amount:100}]
+assert.equal(totals(rows).allowed,51)
+assert.equal(months(rows,2026)[0].expense,101)
+assert.equal(months(rows,2026)[1].income,100)
+console.log('19 checks passed')
